@@ -1,0 +1,16 @@
+{
+  "name": "tokenmeter",
+  "version": "0.1.0",
+  "description": "Token meter for Lumo Code: status band with per-turn and total token usage, plus lossless archiving of the transcript before compaction.",
+  "options": {},
+  "ui": {
+    "band": { "command": "python \"$LUMO_PLUGIN_DIR/band.py\"", "every": 5 }
+  },
+  "hooks": [
+    {
+      "event": "pre_compact",
+      "command": "python \"$LUMO_PLUGIN_DIR/archive.py\"",
+      "timeout_ms": 20000
+    }
+  ]
+}
